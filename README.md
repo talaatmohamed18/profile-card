@@ -1,6 +1,6 @@
 # My First App
 
-My First App is a cross-platform profile screen built with Expo, React Native,
+a cross-platform profile screen built with Expo, React Native,
 TypeScript, and Expo Router. It shows a simple profile card containing the
 developer's name, role, age, and mobile development experience.
 
