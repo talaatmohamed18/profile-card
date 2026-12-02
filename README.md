@@ -1,10 +1,53 @@
-# Welcome to your Expo app 👋
+# My First App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+a cross-platform profile screen built with Expo, React Native,
+TypeScript, and Expo Router. It shows a simple profile card containing the
+developer's name, role, age, and mobile development experience.
 
-## Get started
+The project runs on Android, iOS, and the web from a shared codebase.
 
-1. Install dependencies
+## Features
+
+- Responsive React Native interface
+- Expo Router file-based navigation
+- Strict TypeScript configuration
+- Automatic light and dark system UI styling support
+- Portrait orientation on mobile
+- One implementation for Android, iOS, and web
+
+## Technology
+
+- Expo SDK 58
+- React 19.3
+- React Native 0.88
+- Expo Router
+- TypeScript 6
+- React Native Web
+
+## Prerequisites
+
+Install the following on the computer that will run the project:
+
+- [Node.js](https://nodejs.org/) 20 or newer
+- npm (included with Node.js)
+- Git
+
+For a physical-device test:
+
+- An Android or iOS device
+- The [Expo Go](https://expo.dev/go) app
+- A phone and computer connected to the same Wi-Fi network
+
+For local simulator/emulator testing:
+
+- **Android:** Android Studio and an Android emulator
+- **iOS:** macOS with Xcode and an iOS simulator
+- **Web:** a modern browser such as Chrome, Edge, Firefox, or Safari
+
+## Installation
+
+Clone or download the repository, open a terminal in the project folder, and
+install the locked dependencies:
 
 ```bash
 npm install
@@ -121,26 +164,22 @@ The `@/` import alias points to `src/`. Expo Router uses files inside
 
 ## Development Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm start` | Start the Expo development server |
-| `npm run android` | Start and open the Android app |
-| `npm run ios` | Start and open the iOS app |
-| `npm run web` | Start and open the web app |
-| `npm run lint` | Run Expo/ESLint checks |
-| `npx tsc --noEmit` | Run the TypeScript compiler without emitting files |
-| `npx expo-doctor` | Check the project for dependency and configuration issues |
+| Command            | Purpose                                                   |
+| ------------------ | --------------------------------------------------------- |
+| `npm start`        | Start the Expo development server                         |
+| `npm run android`  | Start and open the Android app                            |
+| `npm run ios`      | Start and open the iOS app                                |
+| `npm run web`      | Start and open the web app                                |
+| `npm run lint`     | Run Expo/ESLint checks                                    |
+| `npx tsc --noEmit` | Run the TypeScript compiler without emitting files        |
+| `npx expo-doctor`  | Check the project for dependency and configuration issues |
 
 ## Changing Profile Information
 
 Update the profile values in `src/app/index.tsx`:
 
 ```tsx
-<ProfileCard
-  name="Talaat Mohamed"
-  role="Mobile Developer"
-  age="25"
-/>
+<ProfileCard name="Talaat Mohamed" role="Mobile Developer" age="25" />
 ```
 
 The rendered text and component styles are maintained in
