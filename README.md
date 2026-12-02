@@ -1,53 +1,10 @@
-# My First App
+# Welcome to your Expo app 👋
 
-a cross-platform profile screen built with Expo, React Native,
-TypeScript, and Expo Router. It shows a simple profile card containing the
-developer's name, role, age, and mobile development experience.
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-The project runs on Android, iOS, and the web from a shared codebase.
+## Get started
 
-## Features
-
-- Responsive React Native interface
-- Expo Router file-based navigation
-- Strict TypeScript configuration
-- Automatic light and dark system UI styling support
-- Portrait orientation on mobile
-- One implementation for Android, iOS, and web
-
-## Technology
-
-- Expo SDK 58
-- React 19.3
-- React Native 0.88
-- Expo Router
-- TypeScript 6
-- React Native Web
-
-## Prerequisites
-
-Install the following on the computer that will run the project:
-
-- [Node.js](https://nodejs.org/) 20 or newer
-- npm (included with Node.js)
-- Git
-
-For a physical-device test:
-
-- An Android or iOS device
-- The [Expo Go](https://expo.dev/go) app
-- A phone and computer connected to the same Wi-Fi network
-
-For local simulator/emulator testing:
-
-- **Android:** Android Studio and an Android emulator
-- **iOS:** macOS with Xcode and an iOS simulator
-- **Web:** a modern browser such as Chrome, Edge, Firefox, or Safari
-
-## Installation
-
-Clone or download the repository, open a terminal in the project folder, and
-install the locked dependencies:
+1. Install dependencies
 
 ```bash
 npm install
