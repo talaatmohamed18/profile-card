@@ -1,56 +1,224 @@
-# Welcome to your Expo app 👋
+# My First App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+My First App is a cross-platform profile screen built with Expo, React Native,
+TypeScript, and Expo Router. It shows a simple profile card containing the
+developer's name, role, age, and mobile development experience.
 
-## Get started
+The project runs on Android, iOS, and the web from a shared codebase.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- Responsive React Native interface
+- Expo Router file-based navigation
+- Strict TypeScript configuration
+- Automatic light and dark system UI styling support
+- Portrait orientation on mobile
+- One implementation for Android, iOS, and web
 
-2. Start the app
+## Technology
 
-   ```bash
-   npx expo start
-   ```
+- Expo SDK 58
+- React 19.3
+- React Native 0.88
+- Expo Router
+- TypeScript 6
+- React Native Web
 
-In the output, you'll find options to open the app in a
+## Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Install the following on the computer that will run the project:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- [Node.js](https://nodejs.org/) 20 or newer
+- npm (included with Node.js)
+- Git
 
-## Get a fresh project
+For a physical-device test:
 
-When you're ready, run:
+- An Android or iOS device
+- The [Expo Go](https://expo.dev/go) app
+- A phone and computer connected to the same Wi-Fi network
+
+For local simulator/emulator testing:
+
+- **Android:** Android Studio and an Android emulator
+- **iOS:** macOS with Xcode and an iOS simulator
+- **Web:** a modern browser such as Chrome, Edge, Firefox, or Safari
+
+## Installation
+
+Clone or download the repository, open a terminal in the project folder, and
+install the locked dependencies:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+To do a clean dependency install from the lockfile:
 
-### Other setup steps
+```bash
+npm ci
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Running the App
 
-## Learn more
+Start the Expo development server:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The Expo terminal interface provides a QR code and platform options. If port
+8081 is already in use, Expo may assign another port.
 
-## Join the community
+### Android
 
-Join our community of developers creating universal apps.
+With an emulator running:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android
+```
+
+Or press `a` in the Expo terminal.
+
+With a physical Android phone:
+
+1. Install Expo Go.
+2. Connect the phone and computer to the same network.
+3. Start `npm start`.
+4. Scan the terminal QR code with the Expo Go app or Android camera app.
+
+### iOS
+
+On macOS, with an iOS simulator installed:
+
+```bash
+npm run ios
+```
+
+Or press `i` in the Expo terminal.
+
+With a physical iPhone:
+
+1. Install Expo Go.
+2. Connect the iPhone and computer to the same network.
+3. Start `npm start`.
+4. Scan the QR code with the iPhone Camera app, then open the link in Expo Go.
+
+Expo Go availability for the newest SDK depends on whether the Expo Go app
+has been updated for SDK 58. If it does not open the project, use a simulator
+or create a development build.
+
+### Web
+
+Start the web version:
+
+```bash
+npm run web
+```
+
+You can also press `w` in the Expo terminal. Expo normally opens the app at
+`http://localhost:8081`.
+
+## Creating a Native Development Build
+
+Expo Go is useful for development, but custom native libraries or SDK-specific
+native features require a development build.
+
+With EAS:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build:configure
+npx eas-cli@latest build --profile development --platform android
+npx eas-cli@latest build --profile development --platform ios
+```
+
+For local native builds, the required Android SDK or Xcode tooling must first
+be installed:
+
+```bash
+npx expo run:android
+npx expo run:ios
+```
+
+Native `android/` and `ios/` directories are generated by Expo. Do not edit
+them directly while the project uses Continuous Native Generation.
+
+## Project Structure
+
+```text
+src/
+  app/
+    index.tsx          # Main application screen
+  components/
+    profile-card.tsx   # Reusable profile card component
+assets/
+  images/              # App icons and splash image
+app.json               # Expo app and platform configuration
+package.json           # Dependencies and run scripts
+tsconfig.json          # TypeScript settings and path aliases
+```
+
+The `@/` import alias points to `src/`. Expo Router uses files inside
+`src/app/` as routes.
+
+## Development Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the Expo development server |
+| `npm run android` | Start and open the Android app |
+| `npm run ios` | Start and open the iOS app |
+| `npm run web` | Start and open the web app |
+| `npm run lint` | Run Expo/ESLint checks |
+| `npx tsc --noEmit` | Run the TypeScript compiler without emitting files |
+| `npx expo-doctor` | Check the project for dependency and configuration issues |
+
+## Changing Profile Information
+
+Update the profile values in `src/app/index.tsx`:
+
+```tsx
+<ProfileCard
+  name="Talaat Mohamed"
+  role="Mobile Developer"
+  age="25"
+/>
+```
+
+The rendered text and component styles are maintained in
+`src/components/profile-card.tsx`.
+
+## Troubleshooting
+
+### QR code does not connect
+
+- Keep the phone and computer on the same Wi-Fi network.
+- Disable VPN or firewall tools temporarily.
+- Try tunnel mode: `npx expo start --tunnel`
+- Do not rely on `localhost` for a physical device; Expo provides the phone
+  with a network URL.
+
+### Dependency errors
+
+```bash
+npm ci
+npx expo install --fix
+npx expo-doctor
+```
+
+### Metro cache problems
+
+```bash
+npx expo start --clear
+```
+
+### Reset the cached local app
+
+In the Expo terminal, press `r` to reload or `shift+r` to restart the Metro
+bundler. On an emulator or physical device, close and reopen Expo Go, then
+rescan the QR code.
+
+## License
+
+See [LICENSE](LICENSE) for the license included with this project.
